@@ -2,12 +2,10 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
 <head>
     <title>Dashboard</title>
-    <meta http-equiv="refresh" content="5">
 </head>
 <body>
-    <div class="sidebar-content">
-        <h2>Connections</h2>
-        <!-- Sidebar content can be improved with a shared fragment -->
+    <div class="sidebar-content" th:replace="~{fragments/sidebar :: sidebar}">
+        <!-- This will be replaced by the sidebar fragment -->
     </div>
     <div class="main-content-body">
         <h1>Dashboard: <span th:text="${connection.name}"></span></h1>
@@ -16,26 +14,45 @@
             <tbody>
                 <tr>
                     <td>Redis Version</td>
-                    <td th:text="${serverInfo.redis_version}"></td>
+                    <td id="redis_version" th:text="${serverInfo.redis_version}"></td>
                 </tr>
                 <tr>
                     <td>Uptime in Days</td>
-                    <td th:text="${serverInfo.uptime_in_days}"></td>
+                    <td id="uptime_in_days" th:text="${serverInfo.uptime_in_days}"></td>
                 </tr>
                 <tr>
                     <td>Connected Clients</td>
-                    <td th:text="${serverInfo.connected_clients}"></td>
+                    <td id="connected_clients" th:text="${serverInfo.connected_clients}"></td>
                 </tr>
                 <tr>
                     <td>Used Memory</td>
-                    <td th:text="${serverInfo.used_memory_human}"></td>
+                    <td id="used_memory_human" th:text="${serverInfo.used_memory_human}"></td>
                 </tr>
                  <tr>
                     <td>Total System Memory</td>
-                    <td th:text="${serverInfo.total_system_memory_human}"></td>
+                    <td id="total_system_memory_human" th:text="${serverInfo.total_system_memory_human}"></td>
                 </tr>
             </tbody>
         </table>
     </div>
+    <script th:inline="javascript">
+        const connectionId = /*[[${connection.id}]]*/ 'default';
+        const metricsUrl = `/connections/${connectionId}/dashboard/metrics`;
+
+        function fetchMetrics() {
+            fetch(metricsUrl)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('redis_version').textContent = data.redis_version || '';
+                    document.getElementById('uptime_in_days').textContent = data.uptime_in_days || '';
+                    document.getElementById('connected_clients').textContent = data.connected_clients || '';
+                    document.getElementById('used_memory_human').textContent = data.used_memory_human || '';
+                    document.getElementById('total_system_memory_human').textContent = data.total_system_memory_human || '';
+                })
+                .catch(error => console.error('Error fetching metrics:', error));
+        }
+
+        setInterval(fetchMetrics, 5000);
+    </script>
 </body>
 </html>

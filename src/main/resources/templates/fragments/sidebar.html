@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="sidebar">
+        <h2>Connections</h2>
+        <a href="/connections/new" class="new-connection-btn">New Connection</a>
+        <div th:each="conn : ${connections}" class="connection-item">
+            <a th:href="@{'/connections/' + ${conn.id}}" th:text="${conn.name}">Connection Name</a>
+            <div>
+                <a th:href="@{'/connections/' + ${conn.id} + '/dashboard'}" class="dashboard-btn">Dashboard</a>
+                <a th:href="@{'/connections/' + ${conn.id} + '/edit'}" class="edit-btn">Edit</a>
+                <form th:action="@{'/connections/' + ${conn.id} + '/delete'}" method="post" style="display:inline;">
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

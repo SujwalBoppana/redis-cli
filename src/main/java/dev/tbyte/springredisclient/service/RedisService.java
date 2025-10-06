@@ -9,5 +9,8 @@ public interface RedisService {
     long getKeyCount(Connection connection, int dbIndex);
     List<String> scanKeys(Connection connection, int dbIndex, String pattern);
     Map<String, Object> getKeyDetails(Connection connection, int dbIndex, String key);
+    void deleteKey(Connection connection, int dbIndex, String key);
+    void addKey(Connection connection, int dbIndex, String key, String value, String type);
+    void updateValue(Connection connection, int dbIndex, String key, java.util.Map<String, String> allRequestParams);
     Map<String, String> getServerInfo(Connection connection);
 }

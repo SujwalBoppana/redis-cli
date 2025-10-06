@@ -5,10 +5,7 @@ import dev.tbyte.springredisclient.service.ConnectionRegistry;
 import dev.tbyte.springredisclient.service.RedisService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -47,5 +44,36 @@ public class DataController {
         model.addAttribute("key", key);
         model.addAttribute("keyDetails", keyDetails);
         return "key-view";
+    }
+
+    @PostMapping("/keys/{key}/delete")
+    public String deleteKey(@PathVariable String connectionId, @PathVariable int dbIndex, @PathVariable String key) {
+        Connection connection = connectionRegistry.findById(connectionId)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid connection Id:" + connectionId));
+        redisService.deleteKey(connection, dbIndex, key);
+        return "redirect:/connections/" + connectionId + "/db/" + dbIndex + "/keys";
+    }
+
+    @PostMapping("/keys")
+    public String addKey(@PathVariable String connectionId,
+                         @PathVariable int dbIndex,
+                         @RequestParam String key,
+                         @RequestParam String value,
+                         @RequestParam String type) {
+        Connection connection = connectionRegistry.findById(connectionId)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid connection Id:" + connectionId));
+        redisService.addKey(connection, dbIndex, key, value, type);
+        return "redirect:/connections/" + connectionId + "/db/" + dbIndex + "/keys";
+    }
+
+    @PostMapping("/keys/{key}/value")
+    public String updateValue(@PathVariable String connectionId,
+                              @PathVariable int dbIndex,
+                              @PathVariable String key,
+                              @RequestParam Map<String, String> allRequestParams) {
+        Connection connection = connectionRegistry.findById(connectionId)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid connection Id:" + connectionId));
+        redisService.updateValue(connection, dbIndex, key, allRequestParams);
+        return "redirect:/connections/" + connectionId + "/db/" + dbIndex + "/keys/" + key;
     }
 }

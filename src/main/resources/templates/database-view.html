@@ -4,9 +4,8 @@
     <title>Database View</title>
 </head>
 <body>
-    <div class="sidebar-content">
-        <!-- Sidebar content can be improved with a shared fragment -->
-        <h2>Connections</h2>
+    <div class="sidebar-content" th:replace="~{fragments/sidebar :: sidebar}">
+        <!-- This will be replaced by the sidebar fragment -->
     </div>
     <div class="main-content-body">
         <h1>Keys in DB <span th:text="${dbIndex}"></span></h1>
@@ -14,6 +13,23 @@
             <input type="text" name="pattern" th:value="${pattern}" />
             <button type="submit">Search</button>
         </form>
+
+        <div class="add-key-form">
+            <h2>Add New Key</h2>
+            <form th:action="@{'/connections/' + ${connectionId} + '/db/' + ${dbIndex} + '/keys'}" method="post">
+                <input type="text" name="key" placeholder="Key" required />
+                <input type="text" name="value" placeholder="Value" required />
+                <select name="type">
+                    <option value="string">String</option>
+                    <option value="list">List</option>
+                    <option value="hash">Hash (field:value)</option>
+                    <option value="set">Set</option>
+                    <option value="zset">ZSet (score:member)</option>
+                </select>
+                <button type="submit">Add Key</button>
+            </form>
+        </div>
+
         <ul>
             <li th:each="key : ${keys}">
                 <a th:href="@{'/connections/' + ${connectionId} + '/db/' + ${dbIndex} + '/keys/' + ${key}}" th:text="${key}"></a>

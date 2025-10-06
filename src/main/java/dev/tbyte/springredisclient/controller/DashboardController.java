@@ -4,9 +4,7 @@ import dev.tbyte.springredisclient.service.ConnectionRegistry;
 import dev.tbyte.springredisclient.service.RedisService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -30,5 +28,13 @@ public class DashboardController {
             model.addAttribute("serverInfo", serverInfo);
         });
         return "dashboard";
+    }
+
+    @GetMapping("/dashboard/metrics")
+    @ResponseBody
+    public Map<String, String> getMetrics(@PathVariable String connectionId) {
+        return connectionRegistry.findById(connectionId)
+                .map(redisService::getServerInfo)
+                .orElse(Map.of());
     }
 }

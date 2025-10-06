@@ -4,11 +4,8 @@
     <title th:text="${connection.name} + ' - Databases'">Connection Details</title>
 </head>
 <body>
-<div class="sidebar-content">
-    <h2>Connections</h2>
-    <!-- Re-using the index page's sidebar needs a model attribute with all connections -->
-    <a href="/connections/new" class="new-connection-btn">New Connection</a>
-    <!-- A better approach would be a dedicated fragment for the connection list -->
+<div class="sidebar-content" th:replace="~{fragments/sidebar :: sidebar}">
+    <!-- This will be replaced by the sidebar fragment -->
 </div>
 <div class="main-content-body">
     <h1 th:text="${connection.name}">Connection Name</h1>
