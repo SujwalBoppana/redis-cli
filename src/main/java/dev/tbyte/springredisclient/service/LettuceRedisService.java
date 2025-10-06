@@ -208,4 +208,15 @@ public class LettuceRedisService implements RedisService {
             connection.close();
         }
     }
+
+    @Override
+    public String testConnection(Connection connectionDetails) {
+        try (RedisClient redisClient = RedisClient.create(buildRedisUri(connectionDetails))) {
+            StatefulRedisConnection<String, String> connection = redisClient.connect();
+            RedisCommands<String, String> commands = connection.sync();
+            String response = commands.ping();
+            connection.close();
+            return response;
+        }
+    }
 }

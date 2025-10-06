@@ -13,4 +13,5 @@ public interface RedisService {
     void addKey(Connection connection, int dbIndex, String key, String value, String type);
     void updateValue(Connection connection, int dbIndex, String key, java.util.Map<String, String> allRequestParams);
     Map<String, String> getServerInfo(Connection connection);
+    String testConnection(Connection connection);
 }

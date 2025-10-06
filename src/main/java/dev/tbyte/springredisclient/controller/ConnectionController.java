@@ -99,4 +99,15 @@ public class ConnectionController {
         connectionRegistry.deleteById(id);
         return "redirect:/";
     }
+
+    @PostMapping("/test")
+    @ResponseBody
+    public Map<String, Object> testConnection(@ModelAttribute Connection connection) {
+        try {
+            String result = redisService.testConnection(connection);
+            return Map.of("success", true, "message", result);
+        } catch (Exception e) {
+            return Map.of("success", false, "message", e.getMessage());
+        }
+    }
 }

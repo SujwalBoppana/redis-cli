@@ -1,15 +1,59 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
 <head>
-    <title>tbyte-spring-redis-client</title>
+    <title>tbyte-spring-redis-client - Home</title>
 </head>
 <body>
-    <div class="sidebar-content" th:replace="~{fragments/sidebar :: sidebar}">
-        <!-- This will be replaced by the sidebar fragment -->
+<div class="sidebar-content" th:replace="~{fragments/sidebar :: sidebar}">
+    <!-- Sidebar will be replaced -->
+</div>
+<div class="main-content-body">
+    <!-- Empty State: Shown when no connections are available -->
+    <div th:if="${#lists.isEmpty(connections)}" class="text-center p-5">
+        <i class="fas fa-plug fa-4x text-muted mb-3"></i>
+        <h2>No Connections Yet</h2>
+        <p class="lead">Get started by adding a new Redis connection.</p>
+        <a href="/connections/new" class="btn btn-primary mt-3">
+            <i class="fas fa-plus me-2"></i>Create Your First Connection
+        </a>
     </div>
-    <div class="main-content-body">
-        <h1>Welcome to tbyte-spring-redis-client</h1>
-        <p>Select a connection from the sidebar to get started.</p>
+
+    <!-- Main Dashboard: Shown when connections are available -->
+    <div th:unless="${#lists.isEmpty(connections)}">
+        <h1 class="mt-4">Dashboard</h1>
+        <p>Welcome to your Redis client dashboard.</p>
+
+        <!-- Quick Stats -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">
+                        <i class="fas fa-server me-2"></i>Total Connections
+                        <span class="fs-4 d-block" th:text="${#lists.size(connections)}">0</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more stats cards as needed -->
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-bolt me-1"></i>
+                        Quick Actions
+                    </div>
+                    <div class="card-body">
+                        <a href="/connections/new" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-2"></i>New Connection
+                        </a>
+                        <!-- Add other quick actions here -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
 </body>
 </html>
