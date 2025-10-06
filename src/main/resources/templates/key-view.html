@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
+<head>
+    <title>Key View</title>
+</head>
+<body>
+    <div class="sidebar-content">
+        <!-- Sidebar content can be improved with a shared fragment -->
+        <h2>Connections</h2>
+    </div>
+    <div class="main-content-body">
+        <h1>Key: <span th:text="${key}"></span></h1>
+        <p><strong>Type:</strong> <span th:text="${keyDetails.type}"></span></p>
+        <p><strong>TTL:</strong> <span th:text="${keyDetails.ttl}"></span> seconds</p>
+        <div>
+            <strong>Value:</strong>
+            <div th:switch="${keyDetails.type}">
+                <div th:case="'string'">
+                    <pre th:text="${keyDetails.value}"></pre>
+                </div>
+                <ul th:case="'list'">
+                    <li th:each="item : ${keyDetails.value}" th:text="${item}"></li>
+                </ul>
+                <table th:case="'hash'">
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="entry : ${keyDetails.value}">
+                            <td th:text="${entry.key}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul th:case="'set'">
+                    <li th:each="item : ${keyDetails.value}" th:text="${item}"></li>
+                </ul>
+                <ul th:case="'zset'">
+                    <li th:each="item : ${keyDetails.value}" th:text="${item.value} + ' (score: ' + ${item.score} + ')'"></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
+<head>
+    <title>Connection Form</title>
+</head>
+<body>
+    <div class="sidebar-content">
+        <h2>Connections</h2>
+        <!-- You might want to pass the connections list to the layout even on this page -->
+    </div>
+    <div class="main-content-body">
+        <h1 th:if="${connection.id == null}">New Connection</h1>
+        <h1 th:unless="${connection.id == null}">Edit Connection</h1>
+        <form th:action="@{/connections/save}" th:object="${connection}" method="post">
+            <input type="hidden" th:field="*{id}" />
+            <div>
+                <label for="name">Connection Name</label>
+                <input type="text" id="name" th:field="*{name}" required />
+            </div>
+            <div>
+                <label for="host">Host</label>
+                <input type="text" id="host" th:field="*{host}" required />
+            </div>
+            <div>
+                <label for="port">Port</label>
+                <input type="number" id="port" th:field="*{port}" required />
+            </div>
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username" th:field="*{username}" />
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" th:field="*{password}" />
+            </div>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

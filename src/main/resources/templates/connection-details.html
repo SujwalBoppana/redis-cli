@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
+<head>
+    <title th:text="${connection.name} + ' - Databases'">Connection Details</title>
+</head>
+<body>
+<div class="sidebar-content">
+    <h2>Connections</h2>
+    <!-- Re-using the index page's sidebar needs a model attribute with all connections -->
+    <a href="/connections/new" class="new-connection-btn">New Connection</a>
+    <!-- A better approach would be a dedicated fragment for the connection list -->
+</div>
+<div class="main-content-body">
+    <h1 th:text="${connection.name}">Connection Name</h1>
+    <h2>Databases</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>DB Index</th>
+            <th>Alias</th>
+            <th>Keys</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="db : ${databases}">
+            <td th:text="${db.index}">0</td>
+            <td>
+                <form th:action="@{'/connections/' + connection.id + '/db/' + db.index + '/alias'}" method="post">
+                    <input type="text" name="alias" th:value="${db.alias}" placeholder="Set Alias"/>
+                    <button type="submit">Save</button>
+                </form>
+            </td>
+            <td th:text="${db.keys}">0</td>
+            <td>
+                <a th:href="@{'/connections/' + ${connection.id} + '/db/' + ${db.index} + '/keys'}">View Keys</a>
+                <a href="#">Flush DB</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

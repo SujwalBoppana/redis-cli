@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/layout :: layout(~{::.sidebar-content}, ~{::.main-content-body})}">
+<head>
+    <title>Database View</title>
+</head>
+<body>
+    <div class="sidebar-content">
+        <!-- Sidebar content can be improved with a shared fragment -->
+        <h2>Connections</h2>
+    </div>
+    <div class="main-content-body">
+        <h1>Keys in DB <span th:text="${dbIndex}"></span></h1>
+        <form th:action="@{'/connections/' + ${connectionId} + '/db/' + ${dbIndex} + '/keys'}" method="get">
+            <input type="text" name="pattern" th:value="${pattern}" />
+            <button type="submit">Search</button>
+        </form>
+        <ul>
+            <li th:each="key : ${keys}">
+                <a th:href="@{'/connections/' + ${connectionId} + '/db/' + ${dbIndex} + '/keys/' + ${key}}" th:text="${key}"></a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
